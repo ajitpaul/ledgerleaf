@@ -1,0 +1,21 @@
+import {describe,it,expect,vi} from 'vitest';
+import {createMcpHttp} from './mcp-http';
+import {createMcpTools} from './mcp-tools';
+import {createImportService,memoryReviewStore} from './import-service';
+import {createRepository} from '../storage/repository';
+import type {AtomicExecutor} from '../storage/import-writer';
+const db:AtomicExecutor={async all<T>(){return [] as T[];},async batch(){}};
+const tools=createMcpTools({repository:createRepository(db),imports:createImportService(db,memoryReviewStore())});
+const agent={ownerId:'owner',channel:'agent' as const,scopes:['accounts:read','transactions:import']};
+const auth=vi.fn(async(r:Request)=>r.headers.get('authorization')==='Bearer agent'?agent:null);
+const handle=createMcpHttp({authenticate:auth,tools});
+const req=(method:string,params:unknown={},headers:Record<string,string>={},id:unknown=1)=>new Request('https://demo.invalid/mcp',{method:'POST',headers:{authorization:'Bearer agent','content-type':'application/json',...headers},body:JSON.stringify({jsonrpc:'2.0',id,method,params})});
+describe('MCP HTTP',()=>{
+ it('authenticates before dispatch',async()=>{expect((await handle(req('tools/list',{}, {authorization:'Bearer invalid'}))).status).toBe(401);});
+ it('rejects foreign browser origins',async()=>{expect((await handle(req('tools/list',{}, {origin:'https://evil.invalid'}))).status).toBe(403);});
+ it('negotiates protocol and exposes scoped tools',async()=>{const init=await (await handle(req('initialize',{protocolVersion:'2025-06-18'}))).json();expect(init.result.protocolVersion).toBe('2025-06-18');const list=await (await handle(req('tools/list'))).json();expect(list.result.tools.map((t:{name:string})=>t.name)).toEqual(['list_accounts','validate_statement','preview_import']);});
+ it('never exposes approval',async()=>{const r=await (await handle(req('tools/call',{name:'approve_import'}))).json();expect(r.result.isError).toBe(true);});
+ it('returns account results and rejects unsupported methods',async()=>{const r=await (await handle(req('tools/call',{name:'list_accounts'}))).json();expect(JSON.parse(r.result.content[0].text)).toEqual({accounts:[]});expect((await (await handle(req('other'))).json()).error.code).toBe(-32601);});
+ it('rejects unsupported protocol header',async()=>{expect((await handle(req('tools/list',{}, {'mcp-protocol-version':'unknown'}))).status).toBe(400);});
+ it('rejects human principals',async()=>{const human=createMcpHttp({tools,authenticate:async()=>({...agent,channel:'human'})});expect((await human(req('tools/list'))).status).toBe(401);});
+});

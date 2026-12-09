@@ -15,7 +15,8 @@ try{
  assert.equal((await call('/api/accounts')).status,401);
  const accounts=await call('/api/accounts',human);assert.equal(accounts.status,200);assert.equal((await accounts.json())[0].id,'demo-card');
  const input={version:1,accountId:'demo-card',currency:'EUR',periodStart:'2026-11-01',periodEnd:'2026-11-30',fingerprint:'a'.repeat(64),expectedNetMinor:100,rows:[{id:'r',date:'2026-11-03',description:'Synthetic',currency:'EUR',amountMinor:100,kind:'purchase',evidence:'row 1'}]};
- const preview=await call('/api/imports/preview',agent,input);assert.equal(preview.status,201);const p=await preview.json();
+ const mcp=await call('/mcp',agent,{jsonrpc:'2.0',id:1,method:'tools/call',params:{name:'preview_import',arguments:{statement:input}}});assert.equal(mcp.status,200);const result=await mcp.json();assert.equal(result.result.isError,false);const proposal=JSON.parse(result.result.content[0].text);assert.equal(proposal.requiresHumanApproval,true);
+ const preview=await call('/api/imports/'+proposal.previewId,human);assert.equal(preview.status,200);const p=await preview.json();
  const reviewPath='/api/imports/'+p.id;
  assert.equal((await call(reviewPath,agent)).status,403);
  const retrieved=await call(reviewPath,human);assert.equal(retrieved.status,200);assert.equal((await retrieved.json()).digest,p.digest);

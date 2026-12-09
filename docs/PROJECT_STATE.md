@@ -24,6 +24,8 @@ Internal MCP tool descriptors and scoped dispatch added for account listing, sta
 
 Human review handoff added: authenticated owner can retrieve a stored preview by ID, review exact rows and approve; agents cannot retrieve through the human endpoint. Local smoke test extended.
 
-Next slice: MCP transport and verified agent OAuth. MCP comes after secure import preview/commit. Local model benchmark follows.
+Local MCP HTTP transport added with stateless JSON responses, protocol negotiation, agent-only credentials and origin checks. Local smoke test now exercises an MCP-generated preview through human approval.
+
+Next slice: hosted agent OAuth and protected MCP resource metadata. MCP comes after secure import preview/commit. Local model benchmark follows.
 
 Known gaps: dependency lockfile and reproducible install strategy need review; browser E2E and deployment smoke tests not established. Do not use real statements. Update this document when capabilities or limitations change; link PRs and evidence rather than inventing test results.
