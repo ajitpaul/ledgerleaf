@@ -1,0 +1,15 @@
+# Cloudflare sandbox runtime
+
+The default wrangler.jsonc and npm run deploy still publish only the static public demo. The separate wrangler.private.jsonc mounts the shared API, D1 adapter, SQL review store and connected UI. It has no public routes, workers.dev or preview URLs, and fails closed unless synthetic mode and distinct development secrets are configured. This is not a production authentication implementation.
+
+## Local Workers emulator
+
+Use Node 22 and npm install. Run npm run build -- --mode selfhosted. Create .dev.vars.private if desired for your own tooling, but Wrangler with this configuration reads .dev.vars (or explicit --var flags). Set LEDGERLEAF_SYNTHETIC_MODE=enabled and independent 64-character lowercase hex LEDGERLEAF_HUMAN_TOKEN and LEDGERLEAF_AGENT_TOKEN in .dev.vars; generate tokens with openssl rand -hex 32. Never commit the file.
+
+Run npx wrangler d1 migrations apply DB --local --config wrangler.private.jsonc, then npx wrangler d1 execute DB --local --file scripts/seed-sandbox.sql --config wrangler.private.jsonc. Run npx wrangler dev --local --ip 127.0.0.1 --config wrangler.private.jsonc. Open the reported localhost URL and enter the human token in the connected workspace. Local emulator data is separate from Docker SQLite.
+
+## Remote staging (not enabled by default)
+
+Do not deploy the sandbox to a public hostname. For a future isolated staging environment create a dedicated D1 database, replace the placeholder UUID in a private config copy, apply migrations to that database and provision credentials through Wrangler secrets. Establish and verify Cloudflare Access protection before attaching any route; do not rely on the development bearer credentials for production. The application does not yet verify Access JWTs or implement OAuth. Keep workers.dev and preview URLs disabled. Never import real financial data. No remote resources have been created by this change.
+
+D1 imports retain the provisional 99-row limit. Production release requires verified user identity, rate limits, retention/cleanup, overlapping-statement checks, backups and integration verification. MCP remains pending.
