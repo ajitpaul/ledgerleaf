@@ -25,12 +25,12 @@ export function LocalDashboard(){
  const [approved,setApproved]=useState(false);
  async function api<T>(path:string,body?:unknown):Promise<T>{
   const response=await fetch(path,{method:body===undefined?'GET':'POST',headers:{...(access?{}:{Authorization:'Bearer '+token}),...(body===undefined?{}:{'Content-Type':'application/json'})},...(body===undefined?{}:{body:JSON.stringify(body)}),cache:'no-store',redirect:'error'});
-  if(!response.ok)throw new Error('Request failed ('+response.status+'). Check your local server and credentials.');
+  if(!response.ok)throw new Error('Request failed ('+response.status+'). Check your connection and authentication.');
   return await response.json() as T;
  }
  async function run(action:()=>Promise<void>){setBusy(true);setMessage('');try{await action();}catch(e){setMessage(e instanceof Error?e.message:'Request failed');}finally{setBusy(false);}}
  async function load(id:string){setLoaded(false);setRows([]);setAccount(id);if(id)setRows(await api<StoredTransaction[]>('/api/transactions?accountId='+encodeURIComponent(id)+'&limit=500'));setLoaded(true);}
- function reset(){setLoaded(false);setConnected(false);setAccounts([]);setAccount('');setRows([]);setReview(null);setToken('');setPreviewId('');setMessage('');setApproved(false);setUnverified(false);setDuplicates(false);}
+ function reset(){setLoaded(false);setMonth('all');setSearch('');setConnected(false);setAccounts([]);setAccount('');setRows([]);setReview(null);setToken('');setPreviewId('');setMessage('');setApproved(false);setUnverified(false);setDuplicates(false);}
  async function connect(){await run(async()=>{const a=await api<Account[]>('/api/accounts');await load(a[0]?.id??'');setAccounts(a);setConnected(true);});}
  useEffect(()=>{if(access&&!autoStarted.current){autoStarted.current=true;void connect();}},[access]);
  async function preview(){await run(async()=>{
@@ -46,12 +46,12 @@ export function LocalDashboard(){
   const id=previewId.trim().toLowerCase();
   if(!/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/.test(id))throw new Error('Enter a valid preview ID.');
   const p=await api<Review>('/api/imports/'+encodeURIComponent(id));
-  await load(p.statement.accountId);setReview(p);
+  setMonth('all');await load(p.statement.accountId);setReview(p);
  });}
  async function approve(){if(!review||!approved)return;await run(async()=>{
   await api('/api/imports/'+encodeURIComponent(review.id)+'/approve',{digest:review.digest,acknowledgeUnverified:unverified,acknowledgeDuplicates:duplicates});
   setReview(null);setApproved(false);setMessage('Import saved. Refreshing records…');
-  await load(review.statement.accountId);setMessage('Import saved and records refreshed.');
+  setMonth('all');setSearch('');await load(review.statement.accountId);setMessage('Import saved and records refreshed.');
  });}
  const selected=accounts.find(a=>a.id===account);
  const mapped:Transaction[]=rows.map(r=>({...r,id:JSON.stringify([r.statementId,r.id]),merchant:r.description,category:'Uncategorised'}));
