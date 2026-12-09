@@ -10,7 +10,7 @@ Do not deploy real financial data. A successful CI run is not proof of hosted in
 - Use only fabricated statements and disposable staging credentials.
 
 ## Deployment sequence (operator actions)
-1. The operator reports creating ledgerleaf-sandbox; wrangler.private.jsonc now references its database ID. Confirm the authenticated Cloudflare account and database name before applying migrations. Apply migrations to the staging database and execute scripts/seed-access-sandbox.sql against that database only.
+1. Copy wrangler.private.example.jsonc to the ignored wrangler.private.jsonc and set the existing staging database ID before remote operations. Confirm the authenticated Cloudflare account and database name before applying migrations. Apply migrations to the staging database and execute scripts/seed-access-sandbox.sql against that database only.
 2. Build npm run build -- --mode accesssandbox. Run a dry run using the private config. Configure the Access settings and synthetic enable flag documented in CLOUDFLARE.md. Keep MCP disabled initially.
 3. Establish and verify Access policies before attaching a hostname. Confirm unauthenticated browser and API access is denied. Confirm the human can load the synthetic account.
 4. Configure the agent OAuth variables from docs/MCP.md. Exempt only the exact MCP and protected-resource metadata paths from the browser Access policy. Enable MCP after verifying these policies and issuer configuration.
@@ -19,4 +19,4 @@ Do not deploy real financial data. A successful CI run is not proof of hosted in
 7. Record results with dates, commit SHA and sanitized evidence. Revoke disposable credentials and remove any staging route if verification fails.
 
 ## Release blockers
-The operator reports creating the staging database; its existence and contents have not been independently verified. No issuer, client or hostname has been provisioned by this repository. No live ChatGPT compatibility is claimed. Rate limits, retention/deletion, recovery, overlapping statements, security review and real-data readiness remain outstanding.
+The operator reports successful synthetic dashboard persistence and provisioning of an external issuer and client. Live OAuth interoperability remains unverified. No live ChatGPT compatibility is claimed. Rate limits, retention/deletion, recovery, overlapping statements, security review and real-data readiness remain outstanding.
