@@ -7,3 +7,5 @@ Use semantic theme tokens for background, panel, text, muted, border and accent.
 Components: overview metrics, account/period filters, category bars, searchable transaction table, import review (planned). Each new component specifies props, states, keyboard behavior and accessible name. Include loading, empty, error, partial and success states where applicable. Maintain visible focus, meaningful labels, semantic tables and WCAG 2.2 AA contrast as a target. Verify narrow widths and keyboard-only interaction. No fabricated financial insights or private data in demos.
 
 For future UI contracts, document inputs, outputs, invariants and states; evaluate ui-pact integration explicitly rather than assuming it exists.
+
+Import review handoff: labelled preview-ID form, loading and error feedback, account and statement period, exact row IDs and evidence, duplicate group display, explicit warning acknowledgements and human approval. Loading a new preview resets prior approvals. Browser accessibility testing remains pending.
