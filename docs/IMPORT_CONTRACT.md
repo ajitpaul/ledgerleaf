@@ -1,6 +1,6 @@
 # Proposed import contract
 
-Status: specification, not implemented. Version the contract before exposing it over REST or MCP.
+Status: partial implementation in src/import-engine.ts. Version 1 accepts a strict single-settlement-currency statement with up to 2,000 rows, SHA-256-shaped fingerprint, source description and evidence string. Optional expectedNetMinor means purchases + fees + interest minus refunds and repayments (not closing balance). The preview flags identical rows without deleting them; it does not verify fingerprint provenance, compare stored records, authorize accounts, persist previews, or commit. Optional posting dates, normalized categories, original foreign amounts and durable preview lifecycle remain planned. Supported settlement currencies are EUR, USD, GBP, INR, CAD, AUD, CHF, JPY, CZK and PLN. Transaction dates may precede the statement period because posting dates can differ.
 
 Statement metadata: account ID, period start/end, statement currency, optional issuer totals and source fingerprint. Transaction proposal: stable proposal ID, transaction date (ISO calendar date), optional posting date, original merchant description, optional normalized merchant/category, currency, nonnegative integer amountMinor, kind (purchase/refund/repayment/fee/interest), evidence reference, warnings. Original foreign amount/currency may be separate from settled amount/currency. Unknown required fields remain unresolved and block commit; never infer amounts or dates without evidence.
 

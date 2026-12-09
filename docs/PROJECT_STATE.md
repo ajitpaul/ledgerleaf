@@ -6,6 +6,8 @@ Present: React/TypeScript/Vite synthetic dashboard, account and period filters, 
 
 Not implemented: durable storage, private authentication, transaction editing/imports, PDF extraction, Ollama, Workers AI, MCP/OAuth, budgets, recurring payments, public/private deployment separation.
 
-Next slice: shared import schema and deterministic validation with synthetic fixtures; then SQLite/D1 adapters and authenticated API. MCP comes after secure import preview/commit. Local model benchmark follows.
+Implemented in this slice: pure version-1 statement preview validation, net activity reconciliation and within-statement duplicate candidate detection with synthetic tests. No commit operation or external interface exists.
+
+Next slice: SQLite/D1 adapters and authenticated API. MCP comes after secure import preview/commit. Local model benchmark follows.
 
 Known gaps: dependency lockfile and reproducible install strategy need review; browser E2E and deployment smoke tests not established. Do not use real statements. Update this document when capabilities or limitations change; link PRs and evidence rather than inventing test results.
