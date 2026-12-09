@@ -11,3 +11,5 @@ statements
 dist-server
 
 .dev.vars*
+
+dist-worker/
