@@ -6,7 +6,7 @@ A local-first personal finance application designed for statement imports, self-
 
 ## Current status
 
-Early dashboard prototype with fictional data, account and period filters, category totals, searchable transactions and light/dark mode. Local synthetic persistence and development bearer authentication are implemented; production authentication, statement extraction and MCP are pending. **Do not use real financial data.**
+Early dashboard prototype with fictional data, account and period filters, category totals, searchable transactions and light/dark mode. Local synthetic persistence, development credentials, Cloudflare Access verification and scoped MCP transport are implemented. Hosted OAuth issuer configuration, live ChatGPT connectivity, production hardening and statement extraction remain pending. **Do not use real financial data.**
 
 ## Run locally
 
@@ -46,7 +46,7 @@ For the separate connected Cloudflare sandbox and local D1 emulator, see [Cloudf
 
 ## ChatGPT integration
 
-The internal MCP tool contract is documented in [MCP tools](docs/MCP.md). External connection and OAuth are not yet enabled.
+The MCP tool contract and local/hosted endpoints are documented in [MCP tools](docs/MCP.md). Follow the [staging acceptance checklist](docs/STAGING_CHECKLIST.md) for the next deployment milestone. No remote integration has been verified.
 
 ## Architecture and roadmap
 
