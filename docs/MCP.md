@@ -1,0 +1,7 @@
+# MCP tool contract (internal)
+
+This slice implements tool descriptors and dispatch, not an MCP transport or a connected ChatGPT plugin. The caller must provide a verified agent principal; never accept owner IDs, scopes or channels from tool arguments. list_accounts requires accounts:read; validate_statement and preview_import require transactions:import. No approval or financial transaction write tool is exposed. Preview stores an expiring proposal only; validation does not persist. The 99-row limit matches the conservative D1 batch limit.
+
+Extraction instructions: work with fabricated statements only in the sandbox. Select the account from list_accounts. Preserve original description and evidence references, dates and settlement currency. Convert to nonnegative integer minor units with an explicit kind. Refunds and repayments have distinct meanings. Do not invent missing fields or fingerprint provenance. If required information is unavailable, stop and request correction. expectedNetMinor is net activity, not closing balance. Validate before previewing; report mismatches and duplicate candidates. Never claim that a preview is a completed import.
+
+Next: standard Streamable HTTP MCP transport with verified OAuth access tokens, resource metadata and a separate agent endpoint. Add human retrieval of agent-created previews and status lookup before enabling external access. No remote endpoint or OAuth issuer is configured. Do not use real statements.
