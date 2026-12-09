@@ -19,3 +19,12 @@ describe('HTTP boundary',()=>{
  it('rejects malformed or oversized JSON',async()=>{const {handle}=setup();for(const [data,status] of [['{',400],[' '.repeat(2*1024*1024+1),413]] as const){expect((await handle(request('/api/imports/preview',{method:'POST',headers:{authorization:'Bearer valid','content-type':'application/json'},body:data}))).status).toBe(status);}});
  it('rejects agent approval even if scope is misconfigured',async()=>{const handle=createHttpApi({authenticate:async()=>({...human,channel:'agent'}),repository:repo,imports:createImportService(db,memoryReviewStore())});expect((await handle(request('/api/imports/aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa/approve',{method:'POST',headers:{authorization:'Bearer valid'}}))).status).toBe(403);});
 });
+
+describe('Access transport',()=>{
+ it('blocks cross-origin writes and accepts verified reads without bearer',async()=>{
+ const authenticate=vi.fn(async()=>human);const handle=createHttpApi({credentialMode:'access',authenticate,repository:repo,imports:createImportService(db,memoryReviewStore())});
+ expect((await handle(request('/api/accounts'))).status).toBe(200);
+ for(const origin of ['https://evil.invalid','null'])expect((await handle(request('/api/imports/preview',{method:'POST',headers:{origin}}))).status).toBe(403);
+ expect((await handle(request('/api/imports/preview',{method:'POST'}))).status).toBe(403);
+ });
+});

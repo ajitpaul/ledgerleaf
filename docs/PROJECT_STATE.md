@@ -18,6 +18,8 @@ Local Docker Compose now packages the connected UI and SQLite API in one non-roo
 
 Cloudflare synthetic sandbox Worker added with a separate D1 binding configuration, explicit enable flag and no public routes by default. Local emulator and dry-run build documented. Production authentication and remote deployment remain pending.
 
-Next slice: verified production authentication and MCP integration. MCP comes after secure import preview/commit. Local model benchmark follows.
+Access-authenticated single-owner synthetic staging mode added with signed assertion verification, issuer/audience/expiry/subject checks, same-origin POST checks and separate browser build mode. Actual Access configuration and live verification are pending.
+
+Next slice: agent OAuth and MCP integration. MCP comes after secure import preview/commit. Local model benchmark follows.
 
 Known gaps: dependency lockfile and reproducible install strategy need review; browser E2E and deployment smoke tests not established. Do not use real statements. Update this document when capabilities or limitations change; link PRs and evidence rather than inventing test results.

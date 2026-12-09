@@ -6,6 +6,7 @@ import type {Statement} from './import-engine';
 type Review={id:string;digest:string;expiresAt:number;statement:Statement;netMinor:number;reconciliation:'matched'|'mismatch'|'unverified';duplicateCandidates:string[][];alreadyImported:boolean};
 export function LocalDashboard(){
  const [token,setToken]=useState('');
+ const access=import.meta.env.MODE==='accesssandbox';
  const [accounts,setAccounts]=useState<Account[]>([]);
  const [account,setAccount]=useState('');
  const [rows,setRows]=useState<StoredTransaction[]>([]);
@@ -17,7 +18,7 @@ export function LocalDashboard(){
  const [duplicates,setDuplicates]=useState(false);
  const [approved,setApproved]=useState(false);
  async function api<T>(path:string,body?:unknown):Promise<T>{
-  const response=await fetch(path,{method:body===undefined?'GET':'POST',headers:{Authorization:'Bearer '+token,...(body===undefined?{}:{'Content-Type':'application/json'})},...(body===undefined?{}:{body:JSON.stringify(body)}),cache:'no-store',redirect:'error'});
+  const response=await fetch(path,{method:body===undefined?'GET':'POST',headers:{...(access?{}:{Authorization:'Bearer '+token}),...(body===undefined?{}:{'Content-Type':'application/json'})},...(body===undefined?{}:{body:JSON.stringify(body)}),cache:'no-store',redirect:'error'});
   if(!response.ok)throw new Error('Request failed ('+response.status+'). Check your local server and credentials.');
   return await response.json() as T;
  }
@@ -42,8 +43,8 @@ export function LocalDashboard(){
  const mapped:Transaction[]=rows.map(r=>({...r,id:JSON.stringify([r.statementId,r.id]),merchant:r.description,category:'Uncategorised'}));
  let total:number|null=null;
  if(selected&&rows.length<500){let safe=true,sum=0;for(const r of mapped){if(r.kind==='repayment')continue;sum+=r.kind==='refund'?-r.amountMinor:r.amountMinor;if(!Number.isSafeInteger(sum)){safe=false;break;}}if(safe)total=netSpending(mapped,selected.currency);}
- return <section className="panel" id="local"><h2>Local workspace — synthetic data only</h2><p>Connect to the loopback development API. Never enter real financial records. Credentials remain in this page's memory only.</p>
- {!connected?<form onSubmit={e=>{e.preventDefault();void connect();}} className="filters"><label>Local human token<input type="password" autoComplete="off" value={token} onChange={e=>setToken(e.target.value)} required pattern="[a-f0-9]{64}"/></label><button disabled={busy}>Connect</button></form>:<>
+ return <section className="panel" id="local"><h2>Local workspace — synthetic data only</h2><p>Connect to the loopback development API. Never enter real financial records. {access?'Sign in using the configured Access session.':'Credentials remain in this page’s memory only.'}</p>
+ {!connected?<form onSubmit={e=>{e.preventDefault();void connect();}} className="filters">{!access&&<label>Local human token<input type="password" autoComplete="off" value={token} onChange={e=>setToken(e.target.value)} required pattern="[a-f0-9]{64}"/></label>}<button disabled={busy}>Connect</button></form>:<>
  <div className="filters"><label>Account<select disabled={busy} value={account} onChange={e=>{const id=e.target.value;setReview(null);void run(()=>load(id));}}>{accounts.map(a=><option key={a.id} value={a.id}>{a.name}</option>)}</select></label><button disabled={busy||!account} onClick={()=>void run(()=>load(account))}>Refresh records</button><button disabled={busy||!account} onClick={()=>void preview()}>Preview sample statement</button><button disabled={busy} onClick={reset}>Disconnect</button></div>
  <p>{rows.length} stored rows{total!==null&&selected?' · Net spending '+money(total,selected.currency):' · Total unavailable (incomplete or unsafe sum)'}</p>
  {rows.length===500&&<p>Showing at most 500 records. Total suppressed because more records may exist.</p>}

@@ -1,0 +1,3 @@
+# ADR 0004: Separate hosted browser identity from agent authorization
+
+Use Cloudflare Access signed assertions for the single-owner hosted synthetic sandbox. Verify RS256 signatures through the configured Access team JWKS, issuer, application audience, expiry and allowlisted immutable subject. Do not trust email or identity headers alone. Map the verified subject to a separate sandbox owner. Require exact same-origin browser writes. No fallback to development bearer tokens in this mode. Agent OAuth remains separate and cannot obtain browser approval privileges. Use a maintained JOSE library rather than implementing JWT cryptography. Remote Access policy and account provisioning must be verified before deployment. This is not a production release.
