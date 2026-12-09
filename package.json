@@ -10,7 +10,8 @@
     "preview": "vite preview --host 127.0.0.1",
     "deploy": "npm run build && wrangler deploy",
     "build:server": "node scripts/build-local.mjs",
-    "start:server": "node dist-server/local-entry.js"
+    "start:server": "node dist-server/local-entry.js",
+    "test:smoke": "npm run build:server && node scripts/smoke-local.mjs"
   },
   "dependencies": {
     "react": "19.0.0",

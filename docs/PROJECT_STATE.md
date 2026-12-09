@@ -12,6 +12,8 @@ Storage foundation added: shared SQL migration, owner-scoped read repository, in
 
 Local synthetic runtime added: Node SQLite connection, tracked migrations, SQL review store, distinct development bearer credentials and loopback HTTP server. Cloudflare runtime, production authentication and browser integration remain pending.
 
-Next slice: end-to-end local API smoke test and dashboard connection. MCP comes after secure import preview/commit. Local model benchmark follows.
+Local development dashboard now includes a synthetic import review workspace and persistent record listing via the Vite loopback proxy. An automated HTTP smoke test covers agent preview, denied agent approval, human commit and idempotent retry. Static production dashboard remains separate.
+
+Next slice: complete local Docker deployment and Cloudflare runtime. MCP comes after secure import preview/commit. Local model benchmark follows.
 
 Known gaps: dependency lockfile and reproducible install strategy need review; browser E2E and deployment smoke tests not established. Do not use real statements. Update this document when capabilities or limitations change; link PRs and evidence rather than inventing test results.
