@@ -1,5 +1,22 @@
 services:
-  web:
-    build: .
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.local
     ports:
-      - "127.0.0.1:3000:80"
+      - "127.0.0.1:3000:3001"
+    environment:
+      LEDGERLEAF_HUMAN_TOKEN: ${LEDGERLEAF_HUMAN_TOKEN:?Set a human token}
+      LEDGERLEAF_AGENT_TOKEN: ${LEDGERLEAF_AGENT_TOKEN:?Set an agent token}
+    volumes:
+      - ledgerleaf-data:/app/data
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3001/api/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+volumes:
+  ledgerleaf-data:
