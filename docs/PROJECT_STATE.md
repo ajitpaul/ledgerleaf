@@ -14,6 +14,8 @@ Local synthetic runtime added: Node SQLite connection, tracked migrations, SQL r
 
 Local development dashboard now includes a synthetic import review workspace and persistent record listing via the Vite loopback proxy. An automated HTTP smoke test covers agent preview, denied agent approval, human commit and idempotent retry. Static production dashboard remains separate.
 
-Next slice: complete local Docker deployment and Cloudflare runtime. MCP comes after secure import preview/commit. Local model benchmark follows.
+Local Docker Compose now packages the connected UI and SQLite API in one non-root container with a named volume and loopback-only host publishing. Docker smoke checks are configured.
+
+Next slice: Cloudflare runtime and production authentication. MCP comes after secure import preview/commit. Local model benchmark follows.
 
 Known gaps: dependency lockfile and reproducible install strategy need review; browser E2E and deployment smoke tests not established. Do not use real statements. Update this document when capabilities or limitations change; link PRs and evidence rather than inventing test results.

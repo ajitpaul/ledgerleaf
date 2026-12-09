@@ -6,7 +6,7 @@ A local-first personal finance application designed for statement imports, self-
 
 ## Current status
 
-Early dashboard prototype with fictional data, account and period filters, category totals, searchable transactions and light/dark mode. No persistence, authentication, statement extraction or MCP server yet. **Do not use real financial data.**
+Early dashboard prototype with fictional data, account and period filters, category totals, searchable transactions and light/dark mode. Local synthetic persistence and development bearer authentication are implemented; production authentication, statement extraction and MCP are pending. **Do not use real financial data.**
 
 ## Run locally
 
@@ -21,15 +21,17 @@ npm run build
 
 ## Local synthetic API
 
-See [local runtime](docs/LOCAL_RUNTIME.md) for the separate loopback SQLite API. The dashboard remains synthetic and is not connected yet.
+See [local runtime](docs/LOCAL_RUNTIME.md) for the separate loopback SQLite API. The local workspace connects to the API.
 
 ## Docker
+
+Copy `.env.example` to `.env` and set two distinct random tokens (generate each with `openssl rand -hex 32`). Then:
 
 ```sh
 docker compose up --build -d
 ```
 
-Open http://localhost:3000. The demo binds to loopback only.
+Open http://localhost:3000. The connected synthetic workspace binds to loopback only. Enter the human token in the Local workspace. SQLite persists in a named volume; `docker compose down -v` deletes it. The original Dockerfile still builds the standalone static demo.
 
 ## Cloudflare
 
