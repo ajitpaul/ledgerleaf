@@ -30,6 +30,16 @@ export function createImportService(db:AtomicExecutor,reviews:ReviewStore,clock=
   await reviews.put(id,{ownerId:p.ownerId,statement,digest,expiresAt});
   return {id,digest,expiresAt,netMinor:result.netMinor,reconciliation:result.reconciliation,duplicateCandidates:result.duplicateCandidates,statement,alreadyImported:await repo.hasStatement(p.ownerId,statement.accountId,statement.fingerprint)};
  },
+ async retrieve(p:Principal,id:string){
+  requireScope(p,'transactions:approve');
+  if(p.channel!=='human')throw new ServiceError('human_review_required',403);
+  const review=await reviews.get(id,p.ownerId);
+  if(!review||review.ownerId!==p.ownerId)throw new ServiceError('review_not_found',404);
+  if(review.expiresAt<=clock())throw new ServiceError('review_expired',410);
+  const result=previewStatement(review.statement);
+  if(!result.ok||await previewDigest(result.statement)!==review.digest)throw new ServiceError('invalid_review',409);
+  return {id,digest:review.digest,expiresAt:review.expiresAt,statement:result.statement,netMinor:result.netMinor,reconciliation:result.reconciliation,duplicateCandidates:result.duplicateCandidates,alreadyImported:await repo.hasStatement(p.ownerId,result.statement.accountId,result.statement.fingerprint)};
+ },
  async approve(p:Principal,id:string,confirmation:{digest:string;acknowledgeUnverified:boolean;acknowledgeDuplicates:boolean}){
   requireScope(p,'transactions:approve');
   if(p.channel!=='human')throw new ServiceError('human_review_required',403);
