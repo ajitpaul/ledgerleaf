@@ -7,3 +7,5 @@ statements
 *.pdf
 *.db
 *.sqlite*
+
+dist-server
