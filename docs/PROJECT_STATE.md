@@ -19,3 +19,5 @@ Select and configure an OAuth provider with compatible tokens and client registr
 
 ## Outstanding
 Real financial data remains unsupported. Production hardening (rate limits, retention/deletion, recovery, security review), fingerprint provenance and overlapping-statement detection, account management, full MCP interoperability, dependency lockfile, PDF extraction, Ollama and Workers AI, budgets, recurring payments and exports remain pending.
+
+Operator reports D1 migrations and synthetic seed completed and Access application created for ledgerleaf.ampaul.in. Staging config now selects Access mode with supplied issuer and audience; owner subject is not configured, MCP remains disabled and no route has been attached. Live verification is pending.

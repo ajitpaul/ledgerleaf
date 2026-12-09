@@ -16,5 +16,12 @@
       "database_id": "d4b52934-752e-4ca5-b05c-c4743b8fc77a",
       "migrations_dir": "migrations"
     }
-  ]
+  ],
+  "vars": {
+    "LEDGERLEAF_AUTH_MODE": "access",
+    "LEDGERLEAF_SYNTHETIC_MODE": "enabled",
+    "ACCESS_ISSUER": "https://still-paper-d5ba.cloudflareaccess.com",
+    "ACCESS_AUDIENCE": "061831ed9c052a4fc4a55a49495c896cf3d18a56efc8a426d3ce5079e7006f28",
+    "MCP_ENABLED": "disabled"
+  }
 }
