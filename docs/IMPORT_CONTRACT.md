@@ -11,3 +11,5 @@ Dedup: exact statement fingerprint/idempotency key, then candidate row matches u
 Preview returns normalized rows, warnings, duplicates, reconciliation result, immutable preview ID and expiration. Commit requires authenticated owner, explicit approval of exact preview version, atomic write and idempotent retry; changed rows require new preview. Never accept user identity from model arguments. Record minimal audit metadata, no raw statements in logs.
 
 AI output is untrusted. Strict schema validation, bounded retries, no silent cloud fallback. For scanned inputs, retain source references for review without keeping documents indefinitely.
+
+Internal persistence slice: src/storage/import-writer.ts checks a trusted approval record, SHA-256 digest of normalized proposal, expiry, reconciliation and duplicate acknowledgement. Mismatches block writes. The approval is not yet issued or stored by an authenticated service; callers must not expose this internal interface directly. D1 currently rejects batches above 100 commands (99 transaction rows). Exact retries within approval validity are idempotent; overlapping statement detection remains pending.
