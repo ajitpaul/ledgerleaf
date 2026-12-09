@@ -14,6 +14,7 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --no-audit --no-fund
+      - run: python3 tests/storage_schema_test.py
       - run: npm test
       - run: npm run build
       - run: docker build -t ledgerleaf:ci .
