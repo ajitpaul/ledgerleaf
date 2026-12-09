@@ -20,3 +20,4 @@ jobs:
       - run: npm run test:smoke
       - run: docker build -t ledgerleaf:ci .
       - run: sh scripts/smoke-docker.sh
+      - run: npm run build:cloudflare
