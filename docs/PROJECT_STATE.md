@@ -20,6 +20,8 @@ Cloudflare synthetic sandbox Worker added with a separate D1 binding configurati
 
 Access-authenticated single-owner synthetic staging mode added with signed assertion verification, issuer/audience/expiry/subject checks, same-origin POST checks and separate browser build mode. Actual Access configuration and live verification are pending.
 
-Next slice: agent OAuth and MCP integration. MCP comes after secure import preview/commit. Local model benchmark follows.
+Internal MCP tool descriptors and scoped dispatch added for account listing, statement validation and import preview. No transport or agent OAuth is enabled.
+
+Next slice: human retrieval of agent-created previews, MCP transport and verified agent OAuth. MCP comes after secure import preview/commit. Local model benchmark follows.
 
 Known gaps: dependency lockfile and reproducible install strategy need review; browser E2E and deployment smoke tests not established. Do not use real statements. Update this document when capabilities or limitations change; link PRs and evidence rather than inventing test results.
