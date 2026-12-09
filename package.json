@@ -8,7 +8,9 @@
     "build": "tsc --noEmit && vite build",
     "test": "vitest run",
     "preview": "vite preview --host 127.0.0.1",
-    "deploy": "npm run build && wrangler deploy"
+    "deploy": "npm run build && wrangler deploy",
+    "build:server": "node scripts/build-local.mjs",
+    "start:server": "node dist-server/local-entry.js"
   },
   "dependencies": {
     "react": "19.0.0",
@@ -20,6 +22,7 @@
     "typescript": "5.7.3",
     "vite": "6.4.1",
     "vitest": "3.2.4",
-    "wrangler": "4.50.0"
+    "wrangler": "4.50.0",
+    "@types/node": "22.15.30"
   }
 }

@@ -1,0 +1,5 @@
+# Local synthetic API
+
+Requires Node 22.13+ (node:sqlite), npm and a local terminal. Run npm install, then npm run build:server. Generate two independent credentials using openssl rand -hex 32, assign them to LEDGERLEAF_HUMAN_TOKEN and LEDGERLEAF_AGENT_TOKEN in your shell without committing or sharing them, then npm run start:server. The server binds to 127.0.0.1:3001 only. GET /api/health is public locally; other endpoints require the appropriate bearer token. A synthetic account demo-card is seeded. The database is data/demo.sqlite; migrations are tracked and previews persist across restart until expiry. Expired previews are removed on subsequent preview insertion, not by scheduled cleanup.
+
+The agent token cannot approve. These are development credentials, not OAuth or proof of a human interaction; never expose this server through a tunnel or public network. Keep the existing static dashboard separate. This does not yet include a browser review UI, Docker API service, D1 runtime, production rate limits or real-data support.

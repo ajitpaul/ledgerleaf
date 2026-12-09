@@ -9,3 +9,5 @@ dist/
 data/
 statements/
 *.pdf
+
+dist-server/

@@ -19,6 +19,10 @@ npm test
 npm run build
 ```
 
+## Local synthetic API
+
+See [local runtime](docs/LOCAL_RUNTIME.md) for the separate loopback SQLite API. The dashboard remains synthetic and is not connected yet.
+
 ## Docker
 
 ```sh
