@@ -9,3 +9,5 @@ Internal import service distinguishes agent and human principals; these must be 
 Hosted Access sandbox mode verifies signed assertions against the configured team JWKS, application audience and allowlisted subject. Browser POST requires matching Origin. Development bearer tokens are not accepted in Access mode. No live Access policy or OAuth integration verified; synthetic only.
 
 MCP tool dispatch accepts trusted agent principals only, rejects identity overrides and exposes no approval or transaction commit operation. External transport and token verification remain pending.
+
+The loopback MCP endpoint authenticates agent credentials independently, rejects human credentials and foreign Origin headers, bounds request size and does not execute tools from notifications. It is not mounted in the hosted Worker; OAuth and external interoperability verification remain pending.
