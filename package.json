@@ -12,7 +12,8 @@
     "build:server": "node scripts/build-local.mjs",
     "start:server": "node dist-server/local-entry.js",
     "test:smoke": "npm run build:server && node scripts/smoke-local.mjs",
-    "build:cloudflare": "npm run build -- --mode selfhosted && wrangler deploy --dry-run --config wrangler.private.jsonc --outdir dist-worker"
+    "build:cloudflare": "npm run build -- --mode selfhosted && wrangler deploy --dry-run --config wrangler.private.jsonc --outdir dist-worker",
+    "test:hosted": "node scripts/check-hosted-mcp.mjs"
   },
   "dependencies": {
     "react": "19.0.0",
