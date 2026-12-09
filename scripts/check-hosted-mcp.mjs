@@ -4,10 +4,10 @@ assert.equal(url.protocol,'https:');assert.equal(url.pathname,'/mcp');assert.equ
 const token=process.env.MCP_ACCESS_TOKEN;
 assert.ok(token,'Set a disposable sandbox OAuth access token');
 const options={redirect:'error',signal:AbortSignal.timeout(15000)};
-const unauth=await fetch(url,{...options,method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json, text/event-stream'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/list'})});
-assert.equal(unauth.status,401);
+const unauth=await fetch(url,{...options,method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json, text/event-stream'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/call',params:{name:'list_accounts',arguments:{}}})});
+assert.equal(unauth.status,200);const deniedCall=await unauth.json();assert.equal(deniedCall.result.isError,true);
 const metadataUrl=new URL('/.well-known/oauth-protected-resource/mcp',url);
-assert.ok(unauth.headers.get('www-authenticate')?.includes('resource_metadata="'+metadataUrl.href+'"'));
+assert.ok(deniedCall.result._meta['mcp/www_authenticate'][0].includes('resource_metadata="'+metadataUrl.href+'"'));
 const meta=await fetch(metadataUrl,options);assert.equal(meta.status,200);
 const metadata=await meta.json();assert.equal(metadata.resource,url.href);assert.ok(metadata.authorization_servers.length);assert.ok(!metadata.scopes_supported.includes('transactions:approve'));
 let id=0;
