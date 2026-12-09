@@ -1,7 +1,7 @@
 import {createImportService,ServiceError} from './import-service';
 import type {Principal} from './import-service';
 import type {FinancialRepository} from '../storage/contracts';
-type Dependencies={authenticate:(request:Request)=>Promise<Principal|null>;repository:FinancialRepository;imports:ReturnType<typeof createImportService>};
+type Dependencies={credentialMode?:'access';authenticate:(request:Request)=>Promise<Principal|null>;repository:FinancialRepository;imports:ReturnType<typeof createImportService>};
 const MAX_BODY=2*1024*1024;
 function json(data:unknown,status=200){return new Response(JSON.stringify(data),{status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});}
 async function body(request:Request):Promise<unknown>{
@@ -26,7 +26,8 @@ export function createHttpApi(deps:Dependencies){
   try{
    const url=new URL(request.url),path=url.pathname,method=request.method;
    if(path==='/api/health'&&method==='GET')return json({status:'ok'});
-   if(!/^Bearer [^\s]+$/i.test(request.headers.get('authorization')??''))return json({error:'unauthorized'},401);
+   if(deps.credentialMode!=='access'&&!/^Bearer [^\s]+$/i.test(request.headers.get('authorization')??''))return json({error:'unauthorized'},401);
+   if(deps.credentialMode==='access'&&method==='POST'&&request.headers.get('origin')!==url.origin)return json({error:'origin_mismatch'},403);
    const p=await deps.authenticate(request);if(!p||!p.ownerId.trim())return json({error:'unauthorized'},401);
    if(method==='GET'&&path==='/api/accounts'){scope(p,'accounts:read');return json(await deps.repository.listAccounts(p.ownerId));}
    if(method==='GET'&&path==='/api/transactions'){
