@@ -9,3 +9,5 @@ Components: overview metrics, account/period filters, category bars, searchable 
 For future UI contracts, document inputs, outputs, invariants and states; evaluate ui-pact integration explicitly rather than assuming it exists.
 
 Import review handoff: labelled preview-ID form, loading and error feedback, account and statement period, exact row IDs and evidence, duplicate group display, explicit warning acknowledgements and human approval. Loading a new preview resets prior approvals. Browser accessibility testing remains pending.
+
+Connected builds render only persisted records and account-specific metrics, never demo fixtures. Access mode connects automatically; self-hosted mode requires an in-memory human token. Default period is all time. Incomplete or failed loads suppress totals; the 500-row cap remains. Import approval refreshes the main table. Public static demo remains independent.
