@@ -11,3 +11,5 @@ Hosted Access sandbox mode verifies signed assertions against the configured tea
 MCP tool dispatch accepts trusted agent principals only, rejects identity overrides and exposes no approval or transaction commit operation. External transport and token verification remain pending.
 
 The loopback MCP endpoint authenticates agent credentials independently, rejects human credentials and foreign Origin headers, bounds request size and does not execute tools from notifications. It is not mounted in the hosted Worker; OAuth and external interoperability verification remain pending.
+
+Hosted MCP requires explicit enablement in Access sandbox mode. It checks issuer, resource audience, token type, expiry, subject, client ID and scopes; agent privileges cannot approve. Browser Access routes remain separate. Remote issuer and route policy are not configured.
