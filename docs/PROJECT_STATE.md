@@ -10,6 +10,8 @@ Implemented in this slice: pure version-1 statement preview validation, net acti
 
 Storage foundation added: shared SQL migration, owner-scoped read repository, injected SQLite/D1 query adapters and schema tests. Atomic write adapters and a digest-bound internal approval writer are now added. Internal import service now checks scoped principals, account ownership and human-only approval against cloned expiring preview snapshots. Development-only memory store added. An unmounted Fetch HTTP handler adds scoped account/transaction reads and preview/approval routes, bounded JSON parsing and non-cacheable responses. Runtime binding, durable review storage and actual credential verification remain pending.
 
-Next slice: durable review storage, verified authentication and runtime mounting. MCP comes after secure import preview/commit. Local model benchmark follows.
+Local synthetic runtime added: Node SQLite connection, tracked migrations, SQL review store, distinct development bearer credentials and loopback HTTP server. Cloudflare runtime, production authentication and browser integration remain pending.
+
+Next slice: end-to-end local API smoke test and dashboard connection. MCP comes after secure import preview/commit. Local model benchmark follows.
 
 Known gaps: dependency lockfile and reproducible install strategy need review; browser E2E and deployment smoke tests not established. Do not use real statements. Update this document when capabilities or limitations change; link PRs and evidence rather than inventing test results.
