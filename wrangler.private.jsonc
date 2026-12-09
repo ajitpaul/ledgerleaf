@@ -13,7 +13,7 @@
     {
       "binding": "DB",
       "database_name": "ledgerleaf-sandbox",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "d4b52934-752e-4ca5-b05c-c4743b8fc77a",
       "migrations_dir": "migrations"
     }
   ]
