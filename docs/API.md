@@ -9,3 +9,5 @@ The bounded in-memory review store is development-only; use durable owner-scoped
 ## HTTP routes
 
 GET /api/health (public, no financial data); GET /api/accounts (accounts:read); GET /api/transactions?accountId=...&limit=100 (transactions:read); POST /api/imports/preview (transactions:import); POST /api/imports/:id/approve (transactions:approve, human only). Private routes require bearer credentials verified by an injected authenticator. No cookie auth or CORS is enabled. JSON bodies are limited to 2 MiB; responses use no-store. Errors omit underlying database details. Rate limiting and actual credential verification remain deployment prerequisites.
+
+A local development runtime now mounts this handler using explicitly configured bearer credentials and SQL-backed previews. See LOCAL_RUNTIME.md. Production OAuth and Cloudflare mounting remain pending.
