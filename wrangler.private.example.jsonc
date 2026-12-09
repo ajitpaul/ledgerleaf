@@ -1,0 +1,21 @@
+{
+  "name": "ledgerleaf-private-sandbox",
+  "main": "src/server/worker-entry.ts",
+  "compatibility_date": "2025-10-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "ledgerleaf-sandbox",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "keep_vars": true
+}
