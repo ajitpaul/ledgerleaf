@@ -44,6 +44,10 @@ Authenticate Wrangler with your Cloudflare account first. This deploys the synth
 
 For the separate connected Cloudflare sandbox and local D1 emulator, see [Cloudflare runtime](docs/CLOUDFLARE.md). No public private-workspace deployment is enabled by default.
 
+## ChatGPT integration
+
+The internal MCP tool contract is documented in [MCP tools](docs/MCP.md). External connection and OAuth are not yet enabled.
+
 ## Architecture and roadmap
 
 See [architecture](docs/ARCHITECTURE.md) and [security](docs/SECURITY.md). AI agents should read [AGENTS.md](AGENTS.md).
