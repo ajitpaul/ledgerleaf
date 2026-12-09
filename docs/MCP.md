@@ -9,3 +9,7 @@ Next: standard Streamable HTTP MCP transport with verified OAuth access tokens, 
 ## Local transport
 
 POST /mcp is available on the loopback Node runtime (port 3001) and Docker (port 3000). Use Authorization: Bearer with the development agent token, Content-Type: application/json and Accept: application/json, text/event-stream. Initialize, list tools, then call tools. This is a stateless JSON-response subset of Streamable HTTP; no SSE, batching or server notifications. Human tokens are rejected. The hosted Worker does not mount this endpoint. OAuth resource metadata, token verification, protocol interoperability tests and live ChatGPT connection remain pending.
+
+## Hosted resource (opt-in synthetic sandbox)
+
+Configure Access mode, MCP_ENABLED=enabled, MCP_ISSUER, MCP_JWKS_URI, MCP_RESOURCE (exact HTTPS /mcp URL), MCP_SUBJECT and MCP_CLIENT_ID. The trusted external issuer must provide RS256 at+jwt access tokens with resource audience, sub, client_id, jti, exp, iat and space-separated scope. Discovery is at /.well-known/oauth-protected-resource/mcp. Route only these two exact paths outside the browser Access policy; the Worker verifies agent tokens independently. Keep all other routes protected by Access. Do not configure this remotely until the issuer, route policy and client interoperability have been tested. Agent tokens map to access-demo only, with no approval scope. No issuer or client has been provisioned.

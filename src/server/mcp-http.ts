@@ -2,7 +2,7 @@ import type {Principal} from './import-service';
 import {ServiceError} from './import-service';
 import type {createMcpTools} from './mcp-tools';
 const versions=['2025-03-26','2025-06-18','2025-11-25'];
-type Dependencies={authenticate:(request:Request)=>Promise<Principal|null>;tools:ReturnType<typeof createMcpTools>};
+type Dependencies={challenge?:string;authenticate:(request:Request)=>Promise<Principal|null>;tools:ReturnType<typeof createMcpTools>};
 const record=(v:unknown):v is Record<string,unknown>=>typeof v==='object'&&v!==null&&!Array.isArray(v);
 const headers={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'};
 function json(value:unknown,status=200){return new Response(JSON.stringify(value),{status,headers:{...headers,'Content-Type':'application/json'}});}
@@ -19,7 +19,7 @@ export function createMcpHttp(deps:Dependencies){
   if(origin&&origin!==new URL(request.url).origin)return json({error:'origin_not_allowed'},403);
   let p:Principal|null;
   try{p=await deps.authenticate(request);}catch{p=null;}
-  if(!p||p.channel!=='agent'||!p.ownerId.trim())return new Response(null,{status:401,headers:{...headers,'WWW-Authenticate':'Bearer'}});
+  if(!p||p.channel!=='agent'||!p.ownerId.trim())return new Response(null,{status:401,headers:{...headers,'WWW-Authenticate':deps.challenge??'Bearer'}});
   if(request.method!=='POST')return new Response(null,{status:405,headers:{...headers,Allow:'POST'}});
   const protocol=request.headers.get('mcp-protocol-version');
   if(protocol&&!versions.includes(protocol))return error(null,-32600,'Unsupported protocol version',400);

@@ -26,6 +26,8 @@ Human review handoff added: authenticated owner can retrieve a stored preview by
 
 Local MCP HTTP transport added with stateless JSON responses, protocol negotiation, agent-only credentials and origin checks. Local smoke test now exercises an MCP-generated preview through human approval.
 
-Next slice: hosted agent OAuth and protected MCP resource metadata. MCP comes after secure import preview/commit. Local model benchmark follows.
+Opt-in hosted MCP resource now verifies externally issued scoped JWT access tokens and exposes protected resource metadata. External authorization server, client registration, live route configuration and interoperability verification remain pending.
+
+Next slice: authorization server selection and hosted interoperability testing. MCP comes after secure import preview/commit. Local model benchmark follows.
 
 Known gaps: dependency lockfile and reproducible install strategy need review; browser E2E and deployment smoke tests not established. Do not use real statements. Update this document when capabilities or limitations change; link PRs and evidence rather than inventing test results.

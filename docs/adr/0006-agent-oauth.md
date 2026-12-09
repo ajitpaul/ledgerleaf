@@ -1,0 +1,3 @@
+# ADR 0006: Hosted MCP as an OAuth protected resource
+
+Use an external authorization server rather than implementing a token issuer. Require RS256 RFC 9068-style JWT access tokens with exact resource audience, issuer, expiration, issued-at, subject, client ID and token ID. Map the explicitly allowlisted issuer subject and client to the existing single-owner synthetic Access workspace. Scope intersection is limited to account listing and import preparation; never grant human approval. The issuer must support authorization-code PKCE, resource indicators and ChatGPT-compatible client registration; no provider has been selected or configured. Keep the route disabled by default. Access browser routes remain independently protected. No real financial data.
