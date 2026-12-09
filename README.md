@@ -42,6 +42,8 @@ npm run deploy
 
 Authenticate Wrangler with your Cloudflare account first. This deploys the synthetic static dashboard only. No real financial data should be deployed until server authentication and storage controls are implemented.
 
+For the separate connected Cloudflare sandbox and local D1 emulator, see [Cloudflare runtime](docs/CLOUDFLARE.md). No public private-workspace deployment is enabled by default.
+
 ## Architecture and roadmap
 
 See [architecture](docs/ARCHITECTURE.md) and [security](docs/SECURITY.md). AI agents should read [AGENTS.md](AGENTS.md).

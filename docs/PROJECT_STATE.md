@@ -16,6 +16,8 @@ Local development dashboard now includes a synthetic import review workspace and
 
 Local Docker Compose now packages the connected UI and SQLite API in one non-root container with a named volume and loopback-only host publishing. Docker smoke checks are configured.
 
-Next slice: Cloudflare runtime and production authentication. MCP comes after secure import preview/commit. Local model benchmark follows.
+Cloudflare synthetic sandbox Worker added with a separate D1 binding configuration, explicit enable flag and no public routes by default. Local emulator and dry-run build documented. Production authentication and remote deployment remain pending.
+
+Next slice: verified production authentication and MCP integration. MCP comes after secure import preview/commit. Local model benchmark follows.
 
 Known gaps: dependency lockfile and reproducible install strategy need review; browser E2E and deployment smoke tests not established. Do not use real statements. Update this document when capabilities or limitations change; link PRs and evidence rather than inventing test results.

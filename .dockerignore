@@ -9,3 +9,7 @@ statements
 *.sqlite*
 
 dist-server
+
+.dev.vars*
+
+dist-worker/
