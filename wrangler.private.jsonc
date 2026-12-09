@@ -22,6 +22,10 @@
     "LEDGERLEAF_SYNTHETIC_MODE": "enabled",
     "ACCESS_ISSUER": "https://still-paper-d5ba.cloudflareaccess.com",
     "ACCESS_AUDIENCE": "061831ed9c052a4fc4a55a49495c896cf3d18a56efc8a426d3ce5079e7006f28",
-    "MCP_ENABLED": "disabled"
+    "MCP_ENABLED": "disabled",
+    "MCP_ISSUER": "https://dev-eq1483qkaolhf8gm.eu.auth0.com/",
+    "MCP_JWKS_URI": "https://dev-eq1483qkaolhf8gm.eu.auth0.com/.well-known/jwks.json",
+    "MCP_RESOURCE": "https://ledgerleaf.ampaul.in/mcp",
+    "MCP_CLIENT_ID": "bCiSh74T20aRYAacHuSSZiWRW1XZ8LOU"
   }
 }
