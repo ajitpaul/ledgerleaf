@@ -7,7 +7,7 @@ React and TypeScript static dashboard, Vite build, synthetic transactions, deter
 ## Planned architecture
 
 - Shared TypeScript financial domain and validated import schema (pure preview implemented; persistence and transport pending).
-- Hono API with Node.js and Worker adapters; SQLite and D1 repositories.
+- Hono API with Node.js and Worker adapters (planned); shared SQLite/D1 schema and read repository foundation added.
 - Local Ollama, optional Workers AI, deterministic CSV/PDF parsers.
 - MCP server with scoped OAuth, preview and explicit commit operations.
 - Preserve currency, transaction kind, source description and evidence. Never aggregate different currencies without explicit conversion.
