@@ -19,3 +19,5 @@ Move deployment identifiers to dashboard Text variables and retain owner subject
 
 ## Outstanding
 Real financial data remains unsupported. Production hardening (rate limits, retention/deletion, recovery, security review), fingerprint provenance and overlapping-statement detection, account management, full MCP interoperability, dependency lockfile, PDF extraction, Ollama and Workers AI, budgets, recurring payments and exports remain pending.
+
+Operator verified dashboard persistence and environment preservation after configuration cleanup, and reported unauthenticated root 302 and both disabled MCP paths 404. Hosted OAuth discovery now advertises static tool schemas and per-tool scopes; every protected call requires an authenticated agent with the required scope. Live OAuth compatibility and enabled endpoint tests remain pending.
