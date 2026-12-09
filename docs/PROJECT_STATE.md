@@ -8,8 +8,8 @@ Not implemented: durable storage, private authentication, transaction editing/im
 
 Implemented in this slice: pure version-1 statement preview validation, net activity reconciliation and within-statement duplicate candidate detection with synthetic tests. No commit operation or external interface exists.
 
-Storage foundation added: shared SQL migration, owner-scoped read repository, injected SQLite/D1 query adapters and schema tests. Runtime binding, durable writes and authenticated API remain pending.
+Storage foundation added: shared SQL migration, owner-scoped read repository, injected SQLite/D1 query adapters and schema tests. Atomic write adapters and a digest-bound internal approval writer are now added. Runtime binding, trusted approval storage and authenticated API remain pending.
 
-Next slice: authenticated API and atomic import persistence. MCP comes after secure import preview/commit. Local model benchmark follows.
+Next slice: authenticated API and server-side preview/approval lifecycle. MCP comes after secure import preview/commit. Local model benchmark follows.
 
 Known gaps: dependency lockfile and reproducible install strategy need review; browser E2E and deployment smoke tests not established. Do not use real statements. Update this document when capabilities or limitations change; link PRs and evidence rather than inventing test results.
