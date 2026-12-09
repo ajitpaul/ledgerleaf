@@ -11,3 +11,5 @@ statements/
 *.pdf
 
 dist-server/
+
+.dev.vars*
