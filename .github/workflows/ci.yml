@@ -17,5 +17,5 @@ jobs:
       - run: python3 tests/storage_schema_test.py
       - run: npm test
       - run: npm run build
-      - run: npm run build:server
+      - run: npm run test:smoke
       - run: docker build -t ledgerleaf:ci .
