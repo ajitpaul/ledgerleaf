@@ -7,3 +7,5 @@ Before enabling real data: authenticate every private endpoint, enforce per-user
 Internal import service distinguishes agent and human principals; these must be derived from verified credentials by the future transport. No caller-supplied identity or approval channel may be trusted. In-memory previews are development-only.
 
 Hosted Access sandbox mode verifies signed assertions against the configured team JWKS, application audience and allowlisted subject. Browser POST requires matching Origin. Development bearer tokens are not accepted in Access mode. No live Access policy or OAuth integration verified; synthetic only.
+
+MCP tool dispatch accepts trusted agent principals only, rejects identity overrides and exposes no approval or transaction commit operation. External transport and token verification remain pending.
