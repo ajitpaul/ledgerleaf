@@ -36,6 +36,8 @@ export function createHttpApi(deps:Dependencies){
     return json(await deps.repository.listTransactions(p.ownerId,account,limit));
    }
    if(method==='POST'&&path==='/api/imports/preview'){scope(p,'transactions:import');return json(await deps.imports.preview(p,await body(request)),201);}
+   const reviewMatch=/^\/api\/imports\/([a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12})$/.exec(path);
+   if(method==='GET'&&reviewMatch)return json(await deps.imports.retrieve(p,reviewMatch[1]));
    const match=/^\/api\/imports\/([a-f0-9-]{36})\/approve$/.exec(path);
    if(method==='POST'&&match){scope(p,'transactions:approve');if(p.channel!=='human')throw new ServiceError('human_review_required',403);return json(await deps.imports.approve(p,match[1],confirmation(await body(request))));}
    return json({error:'not_found'},404);

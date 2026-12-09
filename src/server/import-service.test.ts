@@ -30,3 +30,17 @@ describe('server-side review lifecycle',()=>{
  await expect(service.preview(human,{...input,accountId:'other'})).rejects.toMatchObject({status:404});
  });
 });
+
+describe('review handoff',()=>{
+ it('lets the same owner retrieve an agent proposal without writing',async()=>{
+ const {service,batch}=setup();const agent={...human,channel:'agent' as const};const p=await service.preview(agent,input);
+ const review=await service.retrieve(human,p.id);expect(review.digest).toBe(p.digest);expect(review.statement.rows[0].amountMinor).toBe(100);expect(batch).not.toHaveBeenCalled();
+ await service.approve(human,review.id,confirm(review.digest));expect(batch).toHaveBeenCalledTimes(1);
+ });
+ it('rejects agents, foreign owners and expired previews',async()=>{
+ const {service,expire}=setup();const p=await service.preview(human,input);
+ await expect(service.retrieve({...human,channel:'agent'},p.id)).rejects.toMatchObject({status:403});
+ await expect(service.retrieve({...human,ownerId:'other'},p.id)).rejects.toMatchObject({status:404});
+ expire();await expect(service.retrieve(human,p.id)).rejects.toMatchObject({status:410});
+ });
+});
