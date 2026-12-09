@@ -15,7 +15,7 @@ This file records source-level capabilities and verified CI evidence, not proof 
 PR #16 merged at 435ec434574ef695c2dbad753f262f47d5e83f3d; PR head CI run 48266651780 concluded success. Hosted smoke script, real OAuth provider, Cloudflare route policy, browser end-to-end testing and live ChatGPT connection have not been verified.
 
 ## Next
-Select and configure an OAuth provider with compatible tokens and client registration; provision dedicated sandbox resources and verify the staged integration using docs/STAGING_CHECKLIST.md. No remote resources have been created by this repository work.
+Select and configure an OAuth provider with compatible tokens and client registration; provision dedicated sandbox resources and verify the staged integration using docs/STAGING_CHECKLIST.md. The operator reports creating ledgerleaf-sandbox; the private Worker configuration references the supplied database ID. Remote existence, migrations and seed data remain unverified. No remote resources have been created by this repository work.
 
 ## Outstanding
 Real financial data remains unsupported. Production hardening (rate limits, retention/deletion, recovery, security review), fingerprint provenance and overlapping-statement detection, account management, full MCP interoperability, dependency lockfile, PDF extraction, Ollama and Workers AI, budgets, recurring payments and exports remain pending.
