@@ -13,3 +13,5 @@ Preview returns normalized rows, warnings, duplicates, reconciliation result, im
 AI output is untrusted. Strict schema validation, bounded retries, no silent cloud fallback. For scanned inputs, retain source references for review without keeping documents indefinitely.
 
 Internal persistence slice: src/storage/import-writer.ts checks a trusted approval record, SHA-256 digest of normalized proposal, expiry, reconciliation and duplicate acknowledgement. Mismatches block writes. The approval is not yet issued or stored by an authenticated service; callers must not expose this internal interface directly. D1 currently rejects batches above 100 commands (99 transaction rows). Exact retries within approval validity are idempotent; overlapping statement detection remains pending.
+
+Internal service now issues owner-scoped preview IDs and cloned snapshots with 15-minute expiry. Approval requires a human principal with explicit scope and matching digest. Durable review storage and verified transport identity are not implemented.
