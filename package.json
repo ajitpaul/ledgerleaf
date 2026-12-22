@@ -13,7 +13,12 @@
     "start:server": "node dist-server/local-entry.js",
     "test:smoke": "npm run build:server && node scripts/smoke-local.mjs",
     "build:cloudflare": "npm run build -- --mode selfhosted && wrangler deploy --dry-run --config wrangler.private.example.jsonc --outdir dist-worker",
-    "test:hosted": "node scripts/check-hosted-mcp.mjs"
+    "test:hosted": "node scripts/check-hosted-mcp.mjs",
+    "build:demo": "tsc --noEmit && vite build --config vite.demo.config.ts",
+    "preview:demo": "vite preview --config vite.demo.config.ts --host 127.0.0.1",
+    "test:demo-build": "node scripts/check-demo-build.mjs",
+    "check:demo-deploy": "wrangler deploy --dry-run --config wrangler.demo.jsonc --outdir dist-demo-worker",
+    "deploy:demo": "npm run build:demo && npm run test:demo-build && wrangler deploy --config wrangler.demo.jsonc"
   },
   "dependencies": {
     "react": "19.0.0",

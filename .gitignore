@@ -17,3 +17,6 @@ dist-server/
 dist-worker/
 
 /wrangler.private.jsonc
+
+dist-demo/
+dist-demo-worker/

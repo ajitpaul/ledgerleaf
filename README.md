@@ -19,6 +19,10 @@ npm test
 npm run build
 ```
 
+## Public portfolio demo
+
+A separate interactive dashboard with 408 fictional transactions and twelve monthly periods is available as an isolated static build. Run `npm run build:demo`, `npm run test:demo-build` and `npm run preview:demo` locally. See [public demo setup and acceptance](docs/PUBLIC_DEMO.md) before deploying to the separate demo hostname. The connected private application is unchanged.
+
 ## Local synthetic API
 
 See [local runtime](docs/LOCAL_RUNTIME.md) for the separate loopback SQLite API. The local workspace connects to the API.

@@ -11,6 +11,8 @@ This file records source-level capabilities and verified CI evidence, not proof 
 - Scoped MCP tools and stateless JSON-response HTTP transport. Hosted MCP verifies external JWT access tokens and exposes protected resource metadata. Human preview-ID handoff is implemented.
 - Staging acceptance checklist, hosted read-only smoke script and separate Access-owner synthetic seed.
 
+- Dedicated public demo build: 408 deterministic fictional records, monthly and account filters, trend and category exploration, search/sort/pagination, transaction details, light/dark mode. Independent assets-only deployment target and bundle boundary; live deployment remains unverified.
+
 ## Verification
 PR #20 CI passed and the operator verified the hosted dashboard automatically loads both persisted synthetic rows. Operator reports configuring the external OAuth client and owner secret. Live OAuth token compatibility, route exceptions, hosted smoke and ChatGPT integration remain unverified.
 
