@@ -21,3 +21,5 @@ jobs:
       - run: docker build -t ledgerleaf:ci .
       - run: sh scripts/smoke-docker.sh
       - run: npm run build:cloudflare
+      - run: npm run build:demo
+      - run: npm run test:demo-build
